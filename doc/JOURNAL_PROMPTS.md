@@ -95,3 +95,9 @@ Dossier doc : ta structure prévoit docs. Si c'est bien doc (et non un nom coup�
 src/app/page.tsx existe, alors que le prompt interdisait de créer des pages. Ce n'est pas grave si c'est un simple espace réservé (Next.js en a besoin pour démarrer), mais je veux voir son contenu.
 supabase-js et @supabase/ssr ne sont pas installés : c'est normal, ils arrivent à l'étape 9.
 
+
+Après le premier prompt 
+
+À corriger
+
+shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que shadcn utilise (clsx, tailwind-merge, class-variance-authority), mais il n'y a pas de components.json. Sans ce fichier, impossible d'ajouter les composants shadcn (boutons, formulaires, boîtes de dialogue) aux étapes 5 et 12. C'est une bonne entrée pour tes échecs analysés : le prompt demandait shadcn/ui, et Bolt a fait l'installation à moitié.
