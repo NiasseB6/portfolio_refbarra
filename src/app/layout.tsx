@@ -29,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
-      <body className={`${ibmPlexSans.variable} ${inter.variable} font-texte antialiased`}>
+    <html lang="fr" suppressHydrationWarning className={`${ibmPlexSans.variable} ${inter.variable}`}>
+      <body className="font-texte antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>
