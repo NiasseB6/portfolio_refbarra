@@ -102,6 +102,10 @@ Après le premier prompt
 
 shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que shadcn utilise (clsx, tailwind-merge, class-variance-authority), mais il n'y a pas de components.json. Sans ce fichier, impossible d'ajouter les composants shadcn (boutons, formulaires, boîtes de dialogue) aux étapes 5 et 12. C'est une bonne entrée pour tes échecs analysés : le prompt demandait shadcn/ui, et Bolt a fait l'installation à moitié.
 
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 ### Entrée n° 1 : Étape 4, initialisation du projet
 - **Date** : 29 novembre 2026
 - **Outil utilisé** : Bolt
@@ -120,7 +124,11 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 - **Comment j'ai vérifié** : relecture de package.json, globals.css, layout.tsx, .gitignore et page.tsx sur des captures d'écran, et contrôle de la compilation dans le terminal de Bolt.
 - **Ce que j'ai appris** : un prompt bien cadré (stack, interdits, fichiers de règles) est très bien respecté sur l'essentiel. Avec Tailwind 4, il n'y a plus de fichier tailwind.config : toute la configuration est dans globals.css. Il faut quand même relire le code généré fichier par fichier.
 
----
+- - **Résultat final** : Bolt a déplacé les deux variables de polices sur la balise <html> et gardé font-texte et antialiased sur <body>, sans rien modifier d'autre (polices, graisses et ThemeProvider intacts). La chaîne de polices est maintenant cohérente avec globals.css. Le rendu visuel sera vérifié à l'étape 5 avec le premier composant.
+ 
+  - Ce que j'ai aussi appris : quand une relecture attentive repère un défaut que le terminal ne montre pas, un prompt court et ciblé (une seule modification, un seul fichier) se corrige du premier coup.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Entrée n° 2 : Étape 4, shadcn/ui installé à moitié
 - **Date** : 29 novembre 2026
@@ -139,7 +147,10 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 - **Comment j'ai vérifié** : recherche de components.json à la racine, recherche du caractère `#` dans globals.css pour repérer les couleurs en dur.
 - **Ce que j'ai appris** : « installé » ne veut pas dire « initialisé ». Une bibliothèque de composants apporte ses propres couleurs par défaut : il faut anticiper ce piège dans le prompt pour protéger mes règles de design.
 
----
+- - **Résultat final** : Bolt a initialisé shadcn/ui : le fichier components.json est bien présent à la racine (vu sur capture d'écran) et globals.css contient des alias reliés à ma palette, sans nouvelle couleur.
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Entrée n° 3 : Étape 4, quatre erreurs dans globals.css
 - **Date** : 29 novembre 2026
@@ -161,3 +172,25 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 - **Résultat final** : [À COMPLÉTER après vérification : build réussi oui ou non, nombre de codes hexadécimaux restants dans globals.css.]
 - **Comment j'ai vérifié** : relecture du fichier complet, calcul des rapports de contraste, `npm run build`, recherche de `#` dans le fichier.
 - **Ce que j'ai appris** : une règle de design doit être traduite en réfléchissant à ses effets techniques (8 px respecté par des valeurs paires plutôt qu'en changeant l'échelle). Chaque couleur de texte doit être vérifiée en contraste dans les deux thèmes. Il faut nommer ses variables en anticipant les noms réservés de la bibliothèque utilisée.
+
+- 
+- - **Résultat final** : les 4 corrections ont été appliquées correctement. Contrôles faits : exactement 13 codes hexadécimaux dans globals.css (aucun #ffffff en dur), --spacing à 0.25rem avec la règle des valeurs paires en commentaire, tailles de titres dans un @media avec :root, primary-foreground dépendant du thème (texte sombre sur orange en mode sombre, environ 8:1), variables renommées terracotta et orange-sombre, accent de shadcn relié au sable. La compilation dans Bolt réussit. [À COMPLÉTER : résultat de npm run build.]
+  - 
+ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+  - ### Entrée n° 4 : Étape 4, polices posées trop bas dans la page
+- **Date** : 29 novembre 2026
+- **Outil utilisé** : Bolt
+- **Type** : échec analysé
+- **Prompt initial (méthode CREATE)** : celui de l'entrée 1, qui demandait de charger IBM Plex Sans et Inter avec next/font et de relier les polices à Tailwind.
+- **Résultat obtenu** : les polices sont bien chargées dans layout.tsx et déclarées dans globals.css (--font-titres, --font-texte), et rien ne signale d'erreur à la compilation.
+- **Problème rencontré** : les variables next/font sont posées sur <body>, alors que globals.css les lit au niveau :root, plus haut. À ce niveau elles n'existent pas, donc les polices risquent de ne pas s'appliquer, sans aucun message d'erreur. Je ne l'ai remarqué qu'en relisant le fichier complet : il n'y a pas encore de page pour le voir à l'écran.
+- **Prompt amélioré** :
+  > Context : étape 4, globals.css conforme, problème de chargement des polices.
+  > Role : développeur front-end senior Next.js (next/font) et Tailwind 4.
+  > Explicit : déplacer les classes ibmPlexSans.variable et inter.variable de <body> vers <html> dans layout.tsx, garder font-texte et antialiased sur <body>. Interdits : aucun autre fichier, ni polices ni graisses modifiées, ne pas toucher à ThemeProvider.
+  > Action : déplacer les variables de polices de <body> vers <html>.
+  > Expected output : layout.tsx complet, explication de la portée des variables CSS, comment vérifier.
+- **Résultat final** : [À COMPLÉTER après le test : police vérifiée dans l'inspecteur du navigateur ou à l'étape 5.]
+- **Comment j'ai vérifié** : relecture du lien entre layout.tsx et globals.css, inspection de la propriété font-family calculée sur <body>.
+- **Ce que j'ai appris** : une variable CSS n'existe que sur l'élément où elle est posée et sur ses descendants : un code qui compile ne prouve pas que le résultat visuel est bon. Il faut tester le rendu dès qu'une page existe, et ne pas me fier au seul message « Compiled ».
