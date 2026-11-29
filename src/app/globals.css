@@ -102,6 +102,29 @@
   --color-texte-secondaire: var(--texte-secondaire);
   --color-accent-theme: var(--accent);
   --color-surface: var(--surface);
+
+  /*
+    Variables sémantiques de shadcn/ui, reliées à la palette existante :
+    aucune nouvelle couleur, seulement des alias vers nos variables.
+  */
+  --color-background: var(--fond);
+  --color-foreground: var(--texte);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--texte);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--texte-secondaire);
+  --color-destructive: var(--color-erreur);
+  --color-destructive-foreground: #ffffff;
+  --color-card: var(--fond);
+  --color-card-foreground: var(--texte);
+  --color-popover: var(--fond);
+  --color-popover-foreground: var(--texte);
+  --color-ring: var(--accent);
+  --color-border: color-mix(in oklab, var(--texte-secondaire) 30%, transparent);
+  --color-input: color-mix(in oklab, var(--texte-secondaire) 30%, transparent);
+  --color-accent-hover: color-mix(in oklab, var(--accent) 90%, black);
 }
 
 body {
