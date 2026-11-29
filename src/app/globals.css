@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Palette de REGLES_DESIGN.md, section 2.
+  Toutes les couleurs du site passent par ces variables :
+  aucune couleur n'est jamais écrite en dur dans un composant.
+*/
+@theme {
+  /* Couleurs de marque */
+  --color-principal: #1b2a49; /* bleu nuit */
+  --color-secondaire: #f4efe6; /* sable clair */
+
+  /* Accents : terracotta en clair, orange adouci en sombre */
+  --color-accent: #c2410c;
+  --color-accent-sombre: #fb923c;
+
+  /* Fonds */
+  --color-fond-clair: #ffffff;
+  --color-fond-sombre: #0f1420;
+
+  /* Texte du mode clair */
+  --color-texte-clair: #111827;
+  --color-texte-secondaire-clair: #4b5563;
+
+  /* Texte du mode sombre */
+  --color-texte-sombre: #f3f4f6;
+  --color-texte-secondaire-sombre: #9ca3af;
+
+  /* Couleurs d'état */
+  --color-succes: #15803d;
+  --color-erreur: #b91c1c;
+  --color-avertissement: #b45309;
+
+  /* Espacement : unité de base 8 px (tous les multiples de 8) */
+  --spacing: 0.5rem; /* 8 px : p-1 = 8, p-2 = 16, p-4 = 32, etc. */
+
+  /* Largeur maximale du contenu */
+  --container-contenu: 1200px;
+
+  /* Points de rupture : tablette / ordinateur / grand écran */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Typographie : tailles mobile, puis tailles ordinateur au breakpoint lg */
+  --text-titre1: 2.25rem; /* 36 px */
+  --text-titre1--line-height: 1.2;
+  --text-titre2: 1.75rem; /* 28 px */
+  --text-titre2--line-height: 1.2;
+  --text-titre3: 1.25rem; /* 20 px */
+  --text-titre3--line-height: 1.2;
+  --text-texte: 1rem; /* 16 px */
+  --text-texte--line-height: 1.6;
+  --text-petit: 0.875rem; /* 14 px */
+  --text-petit--line-height: 1.6;
+
+  /* Graisses autorisées */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Polices : variables posées par next/font dans layout.tsx */
+  --font-titres: var(--font-ibm-plex-sans), sans-serif;
+  --font-texte: var(--font-inter), sans-serif;
+}
+
+/* Tailles de titres sur ordinateur (>= 1024 px) */
+@media (min-width: 1024px) {
+  @theme {
+    --text-titre1: 3.5rem; /* 56 px */
+    --text-titre2: 2.5rem; /* 40 px */
+    --text-titre3: 1.5rem; /* 24 px */
+  }
+}
+
+/*
+  Mode clair et mode sombre.
+  Un composant écrit bg-fond ou text-principal : la bonne couleur
+  s'applique automatiquement selon le thème actif.
+*/
+:root {
+  --fond: var(--color-fond-clair);
+  --texte: var(--color-texte-clair);
+  --texte-secondaire: var(--color-texte-secondaire-clair);
+  --accent: var(--color-accent);
+  --surface: var(--color-secondaire);
+}
+
+.dark {
+  --fond: var(--color-fond-sombre);
+  --texte: var(--color-texte-sombre);
+  --texte-secondaire: var(--color-texte-secondaire-sombre);
+  --accent: var(--color-accent-sombre);
+  --surface: var(--color-principal);
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-texte: var(--texte);
+  --color-texte-secondaire: var(--texte-secondaire);
+  --color-accent-theme: var(--accent);
+  --color-surface: var(--surface);
+}
+
+body {
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: var(--font-texte);
+}
