@@ -89,3 +89,7 @@ L'IA n'a PAS le droit de :
 - Écrire une couleur ou une police en dur dans un composant : tout passe par les variables Tailwind
 - Modifier un autre module que celui demandé dans le prompt
 - Remplacer mes textes par du texte inventé sans l'indiquer
+
+- **Unité d'espacement de base** : 8 px. Tous les espaces sont des multiples de 8. Dans Tailwind, l'échelle reste celle de 4 px (nécessaire à shadcn/ui) et on utilise uniquement des valeurs paires : p-2 = 8 px, p-4 = 16 px, p-8 = 32 px, p-12 = 48 px.
+
+- - **Noms des variables** : la couleur d'accent s'appelle `terracotta` en mode clair et `orange-sombre` en mode sombre. Le mot `accent` est réservé à shadcn/ui (fond de survol des menus).
