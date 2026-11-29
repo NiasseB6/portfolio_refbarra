@@ -12,8 +12,8 @@
   --color-secondaire: #f4efe6; /* sable clair */
 
   /* Accents : terracotta en clair, orange adouci en sombre */
-  --color-accent: #c2410c;
-  --color-accent-sombre: #fb923c;
+  --color-terracotta: #c2410c;
+  --color-orange-sombre: #fb923c;
 
   /* Fonds */
   --color-fond-clair: #ffffff;
@@ -32,8 +32,8 @@
   --color-erreur: #b91c1c;
   --color-avertissement: #b45309;
 
-  /* Espacement : unité de base 8 px (tous les multiples de 8) */
-  --spacing: 0.5rem; /* 8 px : p-1 = 8, p-2 = 16, p-4 = 32, etc. */
+  /* Règle de design : n'utiliser que des valeurs paires, p-2 = 8 px, p-4 = 16 px, p-8 = 32 px */
+  --spacing: 0.25rem;
 
   /* Largeur maximale du contenu */
   --container-contenu: 1200px;
@@ -66,15 +66,6 @@
   --font-texte: var(--font-inter), sans-serif;
 }
 
-/* Tailles de titres sur ordinateur (>= 1024 px) */
-@media (min-width: 1024px) {
-  @theme {
-    --text-titre1: 3.5rem; /* 56 px */
-    --text-titre2: 2.5rem; /* 40 px */
-    --text-titre3: 1.5rem; /* 24 px */
-  }
-}
-
 /*
   Mode clair et mode sombre.
   Un composant écrit bg-fond ou text-principal : la bonne couleur
@@ -84,23 +75,37 @@
   --fond: var(--color-fond-clair);
   --texte: var(--color-texte-clair);
   --texte-secondaire: var(--color-texte-secondaire-clair);
-  --accent: var(--color-accent);
+  --accent: var(--color-terracotta);
   --surface: var(--color-secondaire);
+
+  /* Texte posé sur le bouton accent : blanc sur terracotta (contraste 4,5:1) */
+  --primary-foreground: var(--color-fond-clair);
 }
 
 .dark {
   --fond: var(--color-fond-sombre);
   --texte: var(--color-texte-sombre);
   --texte-secondaire: var(--color-texte-secondaire-sombre);
-  --accent: var(--color-accent-sombre);
+  --accent: var(--color-orange-sombre);
   --surface: var(--color-principal);
+
+  /* Sur l'orange clair du mode sombre, le texte sombre reste lisible */
+  --primary-foreground: var(--color-fond-sombre);
+}
+
+/* Tailles de titres sur ordinateur (>= 1024 px) */
+@media (min-width: 1024px) {
+  :root {
+    --text-titre1: 3.5rem; /* 56 px */
+    --text-titre2: 2.5rem; /* 40 px */
+    --text-titre3: 1.5rem; /* 24 px */
+  }
 }
 
 @theme inline {
   --color-fond: var(--fond);
   --color-texte: var(--texte);
   --color-texte-secondaire: var(--texte-secondaire);
-  --color-accent-theme: var(--accent);
   --color-surface: var(--surface);
 
   /*
@@ -110,18 +115,20 @@
   --color-background: var(--fond);
   --color-foreground: var(--texte);
   --color-primary: var(--accent);
-  --color-primary-foreground: #ffffff;
+  --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--surface);
   --color-secondary-foreground: var(--texte);
   --color-muted: var(--surface);
   --color-muted-foreground: var(--texte-secondaire);
   --color-destructive: var(--color-erreur);
-  --color-destructive-foreground: #ffffff;
+  --color-destructive-foreground: var(--color-fond-clair);
   --color-card: var(--fond);
   --color-card-foreground: var(--texte);
   --color-popover: var(--fond);
   --color-popover-foreground: var(--texte);
   --color-ring: var(--accent);
+  --color-accent: var(--surface);
+  --color-accent-foreground: var(--texte);
   --color-border: color-mix(in oklab, var(--texte-secondaire) 30%, transparent);
   --color-input: color-mix(in oklab, var(--texte-secondaire) 30%, transparent);
   --color-accent-hover: color-mix(in oklab, var(--accent) 90%, black);
