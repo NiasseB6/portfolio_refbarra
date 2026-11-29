@@ -175,6 +175,9 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 
 - 
 - - **Résultat final** : les 4 corrections ont été appliquées correctement. Contrôles faits : exactement 13 codes hexadécimaux dans globals.css (aucun #ffffff en dur), --spacing à 0.25rem avec la règle des valeurs paires en commentaire, tailles de titres dans un @media avec :root, primary-foreground dépendant du thème (texte sombre sur orange en mode sombre, environ 8:1), variables renommées terracotta et orange-sombre, accent de shadcn relié au sable. La compilation dans Bolt réussit. [À COMPLÉTER : résultat de npm run build.]
+ 
+- Entrée n° 3, ligne « Résultat final » (remplace la version précédente) :
+- **Résultat final** : les 4 corrections ont été appliquées correctement. Contrôles faits : exactement 13 codes hexadécimaux dans globals.css (aucun #ffffff en dur), --spacing à 0.25rem avec la règle des valeurs paires en commentaire, tailles de titres dans un @media avec :root, primary-foreground dépendant du thème (texte sombre sur orange en mode sombre, environ 8:1), variables renommées terracotta et orange-sombre, accent de shadcn relié au sable. Le build de production réussit (npm run build : « Compiled successfully in 37.1s »).
   - 
  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  
@@ -194,3 +197,6 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 - **Résultat final** : [À COMPLÉTER après le test : police vérifiée dans l'inspecteur du navigateur ou à l'étape 5.]
 - **Comment j'ai vérifié** : relecture du lien entre layout.tsx et globals.css, inspection de la propriété font-family calculée sur <body>.
 - **Ce que j'ai appris** : une variable CSS n'existe que sur l'élément où elle est posée et sur ses descendants : un code qui compile ne prouve pas que le résultat visuel est bon. Il faut tester le rendu dès qu'une page existe, et ne pas me fier au seul message « Compiled ».
+
+- Entrée n° 4, ligne « Résultat final » (remplace la version précédente) :
+- **Résultat final** : Bolt a déplacé les deux variables de polices sur la balise <html> et gardé font-texte et antialiased sur <body>, sans rien modifier d'autre (polices, graisses et ThemeProvider intacts). Le build de production passe. Le rendu visuel des polices sera vérifié à l'étape 5 avec le premier composant.
