@@ -28,3 +28,6 @@ Je note ici, pour chaque étape importante, le prompt initial, le résultat, le 
 - [ ] 10 meilleurs prompts
 - [ ] 5 échecs analysés
 - [ ] Schéma de la base documenté
+
+Un bon prompt à garder est un prompt qui a donné un bon résultat du premier coup grâce à un 
+cadrage précis. Un bon échec est un prompt dont tu as compris pourquoi il a mal marché et comment tu l'as corrigé.
