@@ -2,7 +2,7 @@
 
 Portfolio personnel avec espace Admin privé. Toute la charte est définie dans
 `REGLES_DESIGN.md` et toutes les règles techniques dans `REGLES_PROJET.md` :
-lisez-les avant chaque session de travail.
+
 
 ## Stack
 
