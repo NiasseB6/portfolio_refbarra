@@ -129,13 +129,55 @@
   --color-ring: var(--accent);
   --color-accent: var(--surface);
   --color-accent-foreground: var(--texte);
-  --color-border: color-mix(in oklab, var(--texte-secondaire) 30%, transparent);
-  --color-input: color-mix(in oklab, var(--texte-secondaire) 30%, transparent);
-  --color-accent-hover: color-mix(in oklab, var(--accent) 90%, black);
+  --color-border: color-mix(in oklab, var(--texte-secondaire) 70%, transparent);
+  --color-input: color-mix(in oklab, var(--texte-secondaire) 70%, transparent);
+  --color-accent-hover: color-mix(in oklab, var(--accent) 90%, var(--color-fond-sombre));
 }
 
 body {
   background-color: var(--fond);
   color: var(--texte);
   font-family: var(--font-texte);
+}
+
+@layer base {
+  /* Titres : police des titres, gras, hauteur de ligne 1,2 (REGLES_DESIGN section 3) */
+  h1 {
+    font-family: var(--font-titres);
+    font-weight: 700;
+    font-size: var(--text-titre1);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-family: var(--font-titres);
+    font-weight: 700;
+    font-size: var(--text-titre2);
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: var(--font-titres);
+    font-weight: 700;
+    font-size: var(--text-titre3);
+    line-height: 1.2;
+  }
+
+  /* Focus visible obligatoire sur tous les éléments interactifs (section 8) */
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* Réduire les animations : tout s'affiche directement, sans transition */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

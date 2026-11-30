@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning className={`${ibmPlexSans.variable} ${inter.variable}`}>
       <body className="font-texte antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>
