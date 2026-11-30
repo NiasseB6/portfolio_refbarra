@@ -200,3 +200,23 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 
 - Entrée n° 4, ligne « Résultat final » (remplace la version précédente) :
 - **Résultat final** : Bolt a déplacé les deux variables de polices sur la balise <html> et gardé font-texte et antialiased sur <body>, sans rien modifier d'autre (polices, graisses et ThemeProvider intacts). Le build de production passe. Le rendu visuel des polices sera vérifié à l'étape 5 avec le premier composant.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### Entrée n° 5 : Étape 5a, ajustements de fondation
+- **Date** : 30 novembre 2026
+- **Outil utilisé** : Bolt
+- **Type** : réussite
+- **Prompt initial (méthode CREATE)** :
+  > Context : étape 5a, ajuster la fondation avant de créer les composants, lire REGLES_DESIGN.md et REGLES_PROJET.md.
+  > Role : développeur front-end senior Tailwind 4, shadcn/ui et accessibilité.
+  > Explicit : modifier uniquement layout.tsx et globals.css. (1) defaultTheme "light" et retirer enableSystem ; (2) bordures et champs à 70 % pour un contraste d'environ 3:1 ; (3) remplacer le "black" en dur par une variable de la palette ; (4) appliquer police, graisse, taille et hauteur de ligne aux balises h1, h2 et h3 dans @layer base ; (5) style :focus-visible et règle prefers-reduced-motion. Interdits : aucun nouveau code hexadécimal, aucun composant, aucune page, aucun autre fichier.
+  > Action : appliquer ces 5 ajustements.
+  > Tone : pédagogique et simple.
+  > Expected output : les deux fichiers complets, une phrase par ajustement, vérification par npm run build.
+- **Résultat obtenu** : les 5 ajustements ont été appliqués sans écart au prompt. Toujours 13 codes hexadécimaux, plus aucun "black", thème clair par défaut, titres liés à la police IBM Plex Sans, focus visible et réduction des animations en place.
+- **Problème rencontré** : aucun sur ce prompt. Une limite repérée à la relecture : la règle prefers-reduced-motion en CSS n'arrête pas les animations de Framer Motion, qui sont gérées en JavaScript.
+- **Prompt amélioré** : sans objet. La limite sur Framer Motion sera traitée dans le prompt de l'étape 6.
+- **Résultat final** : fondation validée. Compilation réussie dans Bolt. [À COMPLÉTER : résultat de npm run build.]
+- **Comment j'ai vérifié** : relecture complète de globals.css, capture de layout.tsx, recherche de `#` et de `black`, calcul approximatif du contraste des bordures.
+- **Ce que j'ai appris** : un prompt qui liste précisément les modifications, les fichiers concernés et les interdits est appliqué sans dérive. Avant de construire des composants, il vaut mieux relire ses propres règles de design et les convertir en règles techniques (contrastes, focus, titres). Une règle CSS ne couvre pas tout : les animations JavaScript demandent un réglage séparé.
