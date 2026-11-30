@@ -220,3 +220,23 @@ shadcn/ui n'est pas initialisé. Bolt a installé les petits utilitaires que sha
 - **Résultat final** : fondation validée. Compilation réussie dans Bolt. [À COMPLÉTER : résultat de npm run build.]
 - **Comment j'ai vérifié** : relecture complète de globals.css, capture de layout.tsx, recherche de `#` et de `black`, calcul approximatif du contraste des bordures.
 - **Ce que j'ai appris** : un prompt qui liste précisément les modifications, les fichiers concernés et les interdits est appliqué sans dérive. Avant de construire des composants, il vaut mieux relire ses propres règles de design et les convertir en règles techniques (contrastes, focus, titres). Une règle CSS ne couvre pas tout : les animations JavaScript demandent un réglage séparé.
+
+- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### Entrée n° 6 : Étape 5b, génération interrompue (tokens épuisés)
+- **Date** : 30 novembre 2026
+- **Outil utilisé** : Bolt
+- **Type** : échec analysé
+- **Prompt initial (méthode CREATE)** :
+  > Context : étape 5b, composants de base, fondation validée.
+  > Role : développeur front-end senior Next.js, Tailwind 4, shadcn/ui, accessibilité.
+  > Explicit : 7 livrables dans un seul prompt (Container, Section, bouton à 3 variantes, carte de projet, navigation avec menu mobile, pied de page, mise en page et page de test temporaire), avec les contraintes de design et les interdits.
+  > Action : créer ces composants et la page de test.
+  > Tone : pédagogique et simple, comme à un débutant.
+  > Expected output : liste des fichiers, dépendances, résumé de chaque composant, comment tester.
+- **Résultat obtenu** : l'exécution s'est interrompue avant la fin car mes tokens Bolt étaient épuisés.
+- **Problème rencontré** : le prompt était trop gros. Il regroupait 7 composants et demandait une explication pédagogique détaillée, ce qui contredit ma propre règle « un prompt, une tâche ». Le risque d'un code incohérent après une génération coupée est réel.
+- **Prompt amélioré** : découpage en 4 prompts plus petits (1. Container, Section et bouton ; 2. carte de projet ; 3. navigation ; 4. pied de page, mise en page et page de test), et remplacement de la ligne « Tone » par « réponds en 5 lignes maximum, sans réexpliquer le code ».
+- **Résultat final** : [À COMPLÉTER après la reprise.]
+- **Comment j'ai vérifié** : [À COMPLÉTER : état des fichiers après interruption, résultat de npm run build, retour au dernier commit si besoin.]
+- **Ce que j'ai appris** : les tokens sont une ressource limitée qu'il faut planifier. Un prompt plus petit est aussi plus facile à vérifier et à corriger. Il faut commiter avant chaque prompt important pour pouvoir revenir en arrière si une génération est interrompue. Il faut aussi limiter la longueur de la réponse demandée à l'IA.
