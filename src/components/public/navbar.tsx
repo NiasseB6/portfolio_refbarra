@@ -26,7 +26,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-fond">
       <Container className="flex h-16 items-center justify-between">
-        <a href="#contenu" className="font-titres font-bold">
+        <a href="/" className="font-titres font-bold">
           {nomDuSite}
         </a>
 
@@ -47,7 +47,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="md:hidden"
+          className="flex h-12 w-12 items-center justify-center md:hidden"
           aria-expanded={ouvert}
           aria-controls="menu-mobile"
           aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}

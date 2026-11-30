@@ -14,7 +14,7 @@ export function Footer() {
               <li key={lien.href}>
                 <a
                   href={lien.href}
-                  className="text-petit underline-offset-4 hover:underline"
+                  className="text-petit underline-offset-4 hover:underline focus-visible:outline-fond-clair"
                 >
                   {lien.libelle}
                 </a>
@@ -25,12 +25,20 @@ export function Footer() {
 
         <ul className="flex gap-6">
           <li>
-            <a href="#" aria-label="Profil LinkedIn (lien à compléter)">
+            <a
+              href="#"
+              aria-label="Profil LinkedIn (lien à compléter)"
+              className="focus-visible:outline-fond-clair"
+            >
               <Linkedin aria-hidden="true" />
             </a>
           </li>
           <li>
-            <a href="#" aria-label="Profil GitHub (lien à compléter)">
+            <a
+              href="#"
+              aria-label="Profil GitHub (lien à compléter)"
+              className="focus-visible:outline-fond-clair"
+            >
               <Github aria-hidden="true" />
             </a>
           </li>

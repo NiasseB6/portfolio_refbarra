@@ -141,6 +141,11 @@ body {
 }
 
 @layer base {
+  /* Hauteur de la barre fixe */
+  html {
+    scroll-padding-top: 4rem;
+  }
+
   /* Titres : police des titres, gras, hauteur de ligne 1,2 (REGLES_DESIGN section 3) */
   h1 {
     font-family: var(--font-titres);
