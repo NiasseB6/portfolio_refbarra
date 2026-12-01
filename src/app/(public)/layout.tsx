@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/public/navbar";
 import { Footer } from "@/components/public/footer";
+import { CurseurSuiveur } from "@/components/public/curseur-suiveur";
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <CurseurSuiveur />
     </>
   );
 }
